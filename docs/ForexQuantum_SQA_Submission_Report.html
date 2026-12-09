@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForexQuantum - SQA Capstone Project Report | Nupur Vijay Bhoir</title>
+  <style>
+    :root {
+      --ink: #000000;
+      --ink-muted: #333333;
+      --ink-light: #555555;
+      --border: #111111;
+      --border-soft: #999999;
+      --bg-tint: #f4f4f4;
+      --bg-header: #e9e9e9;
+      --paper: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ececec;
+      color: var(--ink);
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    .page-container {
+      max-width: 960px;
+      margin: 24px auto;
+      background: var(--paper);
+      padding: 40px 48px;
+      border: 1px solid #cccccc;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+      page-break-after: avoid;
+    }
+
+    h1 {
+      font-size: 20pt;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 14pt;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      border-left: 4px solid var(--ink);
+      padding-left: 10px;
+    }
+
+    p {
+      margin: 0.5em 0 0.8em;
+      text-align: justify;
+    }
+
+    code, pre {
+      font-family: "Menlo", "Consolas", "Courier New", monospace;
+      font-size: 9pt;
+    }
+
+    code {
+      background: var(--bg-tint);
+      border: 1px solid #d4d4d4;
+      padding: 1px 4px;
+    }
+
+    pre {
+      background: var(--bg-tint);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.4;
+      page-break-inside: avoid;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      border: 2px solid var(--ink);
+      padding: 36px 32px;
+      margin-bottom: 30px;
+      page-break-after: always;
+    }
+
+    .cover-kicker {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .cover-title {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 24pt;
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0 8px;
+      line-height: 1.2;
+      border-bottom: none;
+      text-transform: none;
+    }
+
+    .cover-subtitle {
+      font-size: 12.5pt;
+      text-align: center;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    .meta-box {
+      border: 1.5px solid var(--ink);
+      background: var(--bg-tint);
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .meta-grid td {
+      border: none;
+      padding: 5px 8px;
+      font-size: 10.5pt;
+    }
+
+    .meta-label {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      width: 34%;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 9.5pt;
+      page-break-inside: auto;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-header);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 8.5pt;
+      letter-spacing: 0.3px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      padding: 1px 6px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #ffffff;
+    }
+
+    .badge-solid {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    /* Callouts & Boxes */
+    .explain-box {
+      border: 1px solid var(--ink);
+      border-left: 5px solid var(--ink);
+      background: var(--bg-tint);
+      padding: 10px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .explain-box strong {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+      page-break-inside: avoid;
+    }
+
+    .kpi-card {
+      border: 1.5px solid var(--ink);
+      padding: 10px 12px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .kpi-value {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 16pt;
+      font-weight: 800;
+      display: block;
+    }
+
+    .kpi-label {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-muted);
+    }
+
+    /* Diagrams & Charts */
+    .figure-box {
+      border: 1px solid var(--ink);
+      padding: 14px;
+      margin: 16px 0;
+      background: #ffffff;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .figure-caption {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--ink-muted);
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+
+    .screenshot-card {
+      border: 1px solid var(--ink);
+      padding: 8px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #cccccc;
+      filter: grayscale(100%) contrast(1.06);
+    }
+
+    .screenshot-caption {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .tc-card {
+      border: 1.5px solid var(--ink);
+      padding: 12px 16px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+
+    .tc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .viva-item {
+      border-bottom: 1px dashed var(--border-soft);
+      padding: 8px 0;
+      page-break-inside: avoid;
+    }
+
+    .viva-q {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page-container {
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-container">
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <section class="cover-page">
+    <div class="cover-kicker">Software Testing &amp; Quality Assurance — Capstone Submission</div>
+    <h1 class="cover-title">End-to-End Automated Testing, Performance Benchmarking &amp; CI/CD Pipeline for ForexQuantum</h1>
+    <div class="cover-subtitle">
+      Page Object Model (Selenium 4 + TestNG + ExtentReports + Log4j2) &bull; Cypress E2E &bull; Apache JMeter &bull; Jenkins Pipeline
+    </div>
+
+    <div class="meta-box">
+      <table class="meta-grid">
+        <tr><td class="meta-label">Student Name</td><td>Nupur Vijay Bhoir</td></tr>
+        <tr><td class="meta-label">Roll Number</td><td>150096724180</td></tr>
+        <tr><td class="meta-label">Cohort</td><td>Elon Musk</td></tr>
+        <tr><td class="meta-label">Application Under Test (AUT)</td><td>ForexQuantum (React 18, TypeScript, Vite, Tailwind CSS, Firebase Auth &amp; Firestore)</td></tr>
+        <tr><td class="meta-label">Submission Date</td><td>08 December 2026 (Deadline: 10 December 2026)</td></tr>
+        <tr><td class="meta-label">Overall Execution Result</td><td><span class="badge badge-solid">All Suites Passed (Selenium 6/6, Cypress 1/1, JMeter 900/900 HTTP 200)</span></td></tr>
+      </table>
+    </div>
+
+    <h3>Evaluation Parameters &amp; Deliverables Checklist (20 Marks)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Evaluation Parameter</th>
+          <th>Allocated Marks</th>
+          <th>Implemented Deliverables in Repository</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Selenium Testing (POM)</strong></td>
+          <td>10</td>
+          <td>Maven + TestNG POM framework (<code>selenium-tests/</code>) automating 6 critical scenarios, ExtentReports Spark HTML, Log4j2 logs, and PNG screenshots</td>
+          <td><span class="badge badge-solid">Completed (6/6 Pass)</span></td>
+        </tr>
+        <tr>
+          <td><strong>JMeter Performance Testing</strong></td>
+          <td>4</td>
+          <td>3 JMeter 5.6.3 <code>.jmx</code> test plans (Baseline, Spike/Stress, Endurance/Soak) with <code>.jtl</code> logs and HTML dashboards</td>
+          <td><span class="badge badge-solid">Completed (0% Err)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cypress Automation Testing</strong></td>
+          <td>3</td>
+          <td>Cypress 16.5.0 E2E suite (<code>cypress/e2e/forexquantum-converter.cy.js</code>) automating conversion &amp; swap with screenshots</td>
+          <td><span class="badge badge-solid">Completed (1/1 Pass)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Jenkins CI/CD Integration</strong></td>
+          <td>3</td>
+          <td>Declarative <code>Jenkinsfile</code> automating build, preview server, Selenium, Cypress, JMeter, and artifact archiving</td>
+          <td><span class="badge badge-solid">Completed</span></td>
+        </tr>
+        <tr>
+          <td><strong>Documentation Artifacts</strong></td>
+          <td>Included</td>
+          <td>Defect Report (6 real defects), Requirements Traceability Matrix (RTM), Architecture Diagrams &amp; Viva Q&amp;A</td>
+          <td><span class="badge badge-solid">Completed</span></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><strong>20</strong></td>
+          <td>Full-stack automated SQA solution verified locally on macOS</td>
+          <td><span class="badge badge-solid">Ready for Viva</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="explain-box">
+      <strong>Examiner Quick Summary:</strong> ForexQuantum is a full-stack currency exchange and AI rate-prediction web application backed by Firebase Authentication and Cloud Firestore. All 6 faculty-assigned test cases were engineered into a modular Java Page Object Model (POM) framework using Selenium 4, complemented by a Cypress E2E spec, 3 Apache JMeter load scenarios, and a declarative Jenkins CI/CD pipeline.
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: OVERVIEW & KPIs ==================== -->
+  <section>
+    <h1>1. Project Overview &amp; Test Execution Summary</h1>
+    <p>
+      <strong>ForexQuantum</strong> provides real-time currency conversion, live exchange rate tickers across major currency pairs, 30-day historical trend visualization, user authentication via Firebase Auth, transaction history persistence in Firestore, and AI-powered 24-hour exchange rate predictions using a hybrid algorithm (Linear Regression + Simple Moving Average + Exponential Moving Average).
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-value">6 / 6</span>
+        <span class="kpi-label">Selenium POM Tests Passed</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">1 / 1</span>
+        <span class="kpi-label">Cypress E2E Spec Passed</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">900</span>
+        <span class="kpi-label">JMeter Requests (0% Error)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">6</span>
+        <span class="kpi-label">Real Defects Logged</span>
+      </div>
+    </div>
+
+    <h3>1.1 Project Directory Structure (SQA Additions)</h3>
+<pre>ForexQuantum-main/
+├── src/                                  # React 18 + TypeScript + Firebase application source
+├── selenium-tests/                       # [10 Marks] Maven + Selenium 4 + TestNG POM Framework
+│   ├── pom.xml                           # Dependencies: Selenium 4.25, TestNG 7.10.2, ExtentReports 5.1.2, Log4j2
+│   ├── testng.xml                        # Suite runner + ExtentTestNGListener registration
+│   ├── src/main/java/com/forexquantum/qa/
+│   │   ├── base/BasePage.java            # Reusable explicit waits, scrollIntoView, click, type, select helpers
+│   │   ├── utils/DriverFactory.java      # ThreadLocal ChromeDriver initialization via Selenium Manager
+│   │   ├── utils/ExtentReportManager.java# Configures ExtentSparkReporter HTML output
+│   │   ├── utils/ScreenshotUtil.java     # Captures PNG evidence screenshots per test case
+│   │   └── pages/                        # Page Object classes (HeaderPage, AuthModalPage, CurrencyConverterPage, LiveRatesPage, PredictionDashboardPage)
+│   ├── src/test/java/com/forexquantum/qa/
+│   │   ├── base/BaseTest.java            # @BeforeClass driver setup, @BeforeMethod navigation, @AfterClass teardown
+│   │   ├── listeners/ExtentTestNGListener.java
+│   │   └── tests/ForexQuantumTests.java  # 6 automated test methods (TC01 - TC06)
+│   └── target/
+│       ├── extent-reports/ForexQuantum-ExtentReport.html + screenshots/*.png
+│       └── logs/selenium-execution.log
+├── cypress/                              # [3 Marks] Cypress E2E Automation Suite
+│   ├── e2e/forexquantum-converter.cy.js  # Automates USD -> EUR conversion &amp; swap flow
+│   └── screenshots/                      # Cypress evidence screenshots
+├── jmeter/                               # [4 Marks] Apache JMeter 5.6.3 Load Test Plans &amp; Results
+│   ├── scenario1_baseline_load.jmx       # 10 users x 5 loops (100 samples)
+│   ├── scenario2_spike_stress.jmx        # 50 users x 4 loops (400 samples)
+│   ├── scenario3_endurance_soak.jmx      # 20 users x 10 loops + 200ms timer (400 samples)
+│   └── results/                          # .jtl CSV results + HTML dashboards
+├── docs/                                 # Traceability Matrix, Defect Report, B&amp;W Submission Report (HTML &amp; PDF)
+├── scripts/run-all-sqa.sh                # One-command local execution script for live demo
+└── Jenkinsfile                           # [3 Marks] Declarative CI/CD Pipeline</pre>
+  </section>
+
+  <!-- ==================== SECTION 2: ARCHITECTURE DIAGRAMS ==================== -->
+  <section class="page-break">
+    <h1>2. Framework &amp; CI/CD Architecture Diagrams</h1>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 820 330" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Helvetica, Arial, sans-serif;">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#000"/>
+          </marker>
+        </defs>
+        <!-- Layer Labels -->
+        <text x="14" y="34" font-size="11" font-weight="bold">TEST LAYER</text>
+        <text x="14" y="140" font-size="11" font-weight="bold">PAGE OBJECTS</text>
+        <text x="14" y="255" font-size="11" font-weight="bold">CORE &amp; UTILS</text>
+
+        <!-- Test Layer Boxes -->
+        <rect x="140" y="14" width="170" height="44" fill="#f4f4f4" stroke="#000" stroke-width="1.5"/>
+        <text x="225" y="33" font-size="11" font-weight="bold" text-anchor="middle">BaseTest</text>
+        <text x="225" y="48" font-size="9" text-anchor="middle">@BeforeClass / @BeforeMethod</text>
+
+        <rect x="350" y="14" width="210" height="44" fill="#000" stroke="#000" stroke-width="1.5"/>
+        <text x="455" y="33" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">ForexQuantumTests</text>
+        <text x="455" y="48" font-size="9" fill="#fff" text-anchor="middle">TC01 - TC06 (TestNG)</text>
+
+        <rect x="600" y="14" width="195" height="44" fill="#f4f4f4" stroke="#000" stroke-width="1.5"/>
+        <text x="697" y="33" font-size="11" font-weight="bold" text-anchor="middle">ExtentTestNGListener</text>
+        <text x="697" y="48" font-size="9" text-anchor="middle">Logs + Screenshots + Spark</text>
+
+        <line x1="350" y1="36" x2="312" y2="36" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="560" y1="36" x2="598" y2="36" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Page Object Boxes -->
+        <rect x="115" y="112" width="125" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="177" y="134" font-size="10.5" font-weight="bold" text-anchor="middle">HeaderPage</text>
+        <text x="177" y="149" font-size="8.5" text-anchor="middle">SignIn / SignOut</text>
+
+        <rect x="252" y="112" width="125" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="314" y="134" font-size="10.5" font-weight="bold" text-anchor="middle">AuthModalPage</text>
+        <text x="314" y="149" font-size="8.5" text-anchor="middle">Login / Register</text>
+
+        <rect x="389" y="112" width="145" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="461" y="134" font-size="10.5" font-weight="bold" text-anchor="middle">CurrencyConverterPage</text>
+        <text x="461" y="149" font-size="8.5" text-anchor="middle">Convert &amp; Swap</text>
+
+        <rect x="546" y="112" width="120" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="606" y="134" font-size="10.5" font-weight="bold" text-anchor="middle">LiveRatesPage</text>
+        <text x="606" y="149" font-size="8.5" text-anchor="middle">6 Major Pairs</text>
+
+        <rect x="678" y="112" width="132" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="744" y="134" font-size="10.5" font-weight="bold" text-anchor="middle">PredictionDashboard</text>
+        <text x="744" y="149" font-size="8.5" text-anchor="middle">AI Rate &amp; Confidence</text>
+
+        <!-- Arrows from ForexQuantumTests to Page Objects -->
+        <line x1="455" y1="58" x2="177" y2="110" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="455" y1="58" x2="314" y2="110" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="455" y1="58" x2="461" y2="110" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="455" y1="58" x2="606" y2="110" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="455" y1="58" x2="744" y2="110" stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- BasePage & Utilities -->
+        <rect x="260" y="210" width="380" height="44" fill="#e9e9e9" stroke="#000" stroke-width="1.5"/>
+        <text x="450" y="229" font-size="11" font-weight="bold" text-anchor="middle">BasePage (Abstract Superclass)</text>
+        <text x="450" y="244" font-size="9" text-anchor="middle">WebDriverWait (15s) &bull; scrollIntoView &bull; click &bull; type &bull; selectByValue</text>
+
+        <line x1="177" y1="162" x2="350" y2="208" stroke="#000" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <line x1="314" y1="162" x2="390" y2="208" stroke="#000" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <line x1="461" y1="162" x2="455" y2="208" stroke="#000" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <line x1="606" y1="162" x2="520" y2="208" stroke="#000" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <line x1="744" y1="162" x2="560" y2="208" stroke="#000" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- Bottom Utils -->
+        <rect x="130" y="274" width="180" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="220" y="292" font-size="10" font-weight="bold" text-anchor="middle">DriverFactory</text>
+        <text x="220" y="305" font-size="8.5" text-anchor="middle">ChromeDriver (Headless)</text>
+
+        <rect x="330" y="274" width="180" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="420" y="292" font-size="10" font-weight="bold" text-anchor="middle">ExtentReportManager</text>
+        <text x="420" y="305" font-size="8.5" text-anchor="middle">Spark HTML Generator</text>
+
+        <rect x="530" y="274" width="180" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/>
+        <text x="620" y="292" font-size="10" font-weight="bold" text-anchor="middle">ScreenshotUtil &amp; Log4j2</text>
+        <text x="620" y="305" font-size="8.5" text-anchor="middle">PNG Evidence &amp; File Logs</text>
+      </svg>
+      <div class="figure-caption">Figure 2.1 — Selenium Page Object Model (POM) Layered Framework Architecture</div>
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 820 155" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Helvetica, Arial, sans-serif;">
+        <defs>
+          <marker id="arrow2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#000"/>
+          </marker>
+        </defs>
+        <!-- Stages -->
+        <rect x="10" y="24" width="95" height="58" fill="#f4f4f4" stroke="#000" stroke-width="1.5"/>
+        <text x="57" y="48" font-size="9.5" font-weight="bold" text-anchor="middle">1. Checkout</text>
+        <text x="57" y="64" font-size="8" text-anchor="middle">Git SCM</text>
+
+        <rect x="122" y="24" width="110" height="58" fill="#f4f4f4" stroke="#000" stroke-width="1.5"/>
+        <text x="177" y="46" font-size="9.5" font-weight="bold" text-anchor="middle">2. Build App</text>
+        <text x="177" y="61" font-size="8" text-anchor="middle">npm ci, typecheck,</text>
+        <text x="177" y="72" font-size="8" text-anchor="middle">vite build</text>
+
+        <rect x="249" y="24" width="105" height="58" fill="#f4f4f4" stroke="#000" stroke-width="1.5"/>
+        <text x="301" y="46" font-size="9.5" font-weight="bold" text-anchor="middle">3. Start Server</text>
+        <text x="301" y="61" font-size="8" text-anchor="middle">vite preview</text>
+        <text x="301" y="72" font-size="8" text-anchor="middle">:4173 healthcheck</text>
+
+        <rect x="371" y="24" width="112" height="58" fill="#000" stroke="#000" stroke-width="1.5"/>
+        <text x="427" y="46" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle">4. Selenium POM</text>
+        <text x="427" y="61" font-size="8" fill="#fff" text-anchor="middle">mvn test</text>
+        <text x="427" y="72" font-size="8" fill="#fff" text-anchor="middle">6/6 Scenarios</text>
+
+        <rect x="500" y="24" width="100" height="58" fill="#000" stroke="#000" stroke-width="1.5"/>
+        <text x="550" y="46" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle">5. Cypress E2E</text>
+        <text x="550" y="61" font-size="8" fill="#fff" text-anchor="middle">Chrome Headless</text>
+        <text x="550" y="72" font-size="8" fill="#fff" text-anchor="middle">1/1 Spec Pass</text>
+
+        <rect x="617" y="24" width="100" height="58" fill="#000" stroke="#000" stroke-width="1.5"/>
+        <text x="667" y="46" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle">6. JMeter Load</text>
+        <text x="667" y="61" font-size="8" fill="#fff" text-anchor="middle">3 Scenarios</text>
+        <text x="667" y="72" font-size="8" fill="#fff" text-anchor="middle">900 Requests</text>
+
+        <rect x="734" y="24" width="76" height="58" fill="#e9e9e9" stroke="#000" stroke-width="1.5"/>
+        <text x="772" y="46" font-size="9" font-weight="bold" text-anchor="middle">Post</text>
+        <text x="772" y="60" font-size="7.5" text-anchor="middle">Archive &amp;</text>
+        <text x="772" y="71" font-size="7.5" text-anchor="middle">JUnit XML</text>
+
+        <line x1="105" y1="53" x2="120" y2="53" stroke="#000" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <line x1="232" y1="53" x2="247" y2="53" stroke="#000" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <line x1="354" y1="53" x2="369" y2="53" stroke="#000" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <line x1="483" y1="53" x2="498" y2="53" stroke="#000" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <line x1="600" y1="53" x2="615" y2="53" stroke="#000" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <line x1="717" y1="53" x2="732" y2="53" stroke="#000" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+        <!-- Post archive bar -->
+        <rect x="10" y="102" width="800" height="36" fill="#fff" stroke="#000" stroke-dasharray="4,3"/>
+        <text x="410" y="124" font-size="9.5" text-anchor="middle">
+          Post-Build Always: Kill preview PID &bull; Archive ExtentReports, Screenshots, Log4j2 Logs, Cypress PNGs &amp; JMeter Dashboards &bull; Publish Surefire JUnit XML
+        </text>
+      </svg>
+      <div class="figure-caption">Figure 2.2 — Declarative Jenkins CI/CD Pipeline Execution Flow (<code>Jenkinsfile</code>)</div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: SELENIUM 6 TEST CASES ==================== -->
+  <section class="page-break">
+    <h1>3. Selenium POM Implementation — 6 Critical Test Cases (10 Marks)</h1>
+    <p>
+      All 6 assigned scenarios for <strong>ForexQuantum</strong> were implemented in <code>ForexQuantumTests.java</code> using the <strong>Page Object Model (POM)</strong>. Separating page locators and actions into dedicated page classes (<code>HeaderPage</code>, <code>AuthModalPage</code>, <code>CurrencyConverterPage</code>, <code>LiveRatesPage</code>, <code>PredictionDashboardPage</code>) ensures that any UI selector change only requires updating one Page Object file rather than rewriting test logic.
+    </p>
+
+    <div class="explain-box">
+      <strong>How to Explain Auth Execution to the Examiner:</strong> In ForexQuantum, <code>AuthContext.tsx</code> connects to live <strong>Firebase Authentication</strong> (not localStorage mock). To make automated tests repeatable without hitting <code>auth/email-already-in-use</code>, <code>test01</code> (TC02 Registration) runs first with a timestamped unique email (<code>nupur.qa.&lt;timestamp&gt;@forexquantum.test</code>), verifies the user badge displays <code>Nupur Bhoir</code>, signs out, and then <code>test02</code> (TC01 Login) signs in using those freshly registered valid credentials.
+    </div>
+
+    <div class="tc-card">
+      <div class="tc-header">
+        <span>TC-01: User login with valid email and password</span>
+        <span class="badge badge-solid">PASS &bull; 15.69 s</span>
+      </div>
+      <p><strong>Test Method:</strong> <code>test02_UserLoginWithValidEmailAndPassword()</code> (<code>dependsOnMethods = "test01..."</code>)<br/>
+      <strong>Page Objects Used:</strong> <code>HeaderPage</code>, <code>AuthModalPage</code><br/>
+      <strong>Implementation Steps:</strong> Click Header <code>Sign In</code> button &rarr; ensure <code>Sign In</code> tab is active &rarr; enter valid email &amp; password into <code>input[@type='email']</code> and <code>input[@type='password']</code> &rarr; submit form &rarr; wait for modal overlay invisibility.<br/>
+      <strong>Assertions:</strong> <code>header.isUserLoggedIn() == true</code> and <code>header.getLoggedInUserName()</code> equals <code>"Nupur Bhoir"</code>, followed by clean Sign Out.</p>
+    </div>
+
+    <div class="tc-card">
+      <div class="tc-header">
+        <span>TC-02: User registration with name, email, and password</span>
+        <span class="badge badge-solid">PASS &bull; 27.30 s</span>
+      </div>
+      <p><strong>Test Method:</strong> <code>test01_UserRegistrationWithNameEmailAndPassword()</code><br/>
+      <strong>Page Objects Used:</strong> <code>HeaderPage</code>, <code>AuthModalPage</code><br/>
+      <strong>Implementation Steps:</strong> Click <code>Create account</code> &rarr; switch to <code>Sign Up</code> tab &rarr; fill Name (<code>"Nupur Bhoir"</code>), unique Email, and Password (<code>"Password@123"</code>) &rarr; click <code>Create Account</code> submit button.<br/>
+      <strong>Assertions:</strong> Firebase creates account and updates <code>displayName</code>; Header displays <code>"Nupur Bhoir"</code> and <code>Sign Out</code> button.</p>
+    </div>
+
+    <div class="tc-card">
+      <div class="tc-header">
+        <span>TC-03: Convert currency amount from USD to EUR</span>
+        <span class="badge badge-solid">PASS &bull; 3.15 s</span>
+      </div>
+      <p><strong>Test Method:</strong> <code>test03_ConvertCurrencyAmountFromUsdToEur()</code><br/>
+      <strong>Page Objects Used:</strong> <code>CurrencyConverterPage</code> (<code>#converter</code>)<br/>
+      <strong>Implementation Steps:</strong> Select <code>USD</code> in From dropdown &rarr; select <code>EUR</code> in To dropdown &rarr; clear controlled React number input using cross-platform <code>Keys.BACK_SPACE</code> loop and enter <code>1000</code>.<br/>
+      <strong>Technical Note for Examiner:</strong> React splits JSX text like <code>1 {code} = {rate}</code> into multiple DOM text nodes, so the POM locator uses XPath <code>contains(.,'=')</code> instead of <code>contains(text(),'=')</code>.<br/>
+      <strong>Assertions:</strong> Input summary contains <code>"1000 USD ="</code>, converted output equals <code>"930.00 €"</code>, rate line equals <code>"1 USD = 0.930000 EUR"</code>.</p>
+    </div>
+
+    <div class="tc-card">
+      <div class="tc-header">
+        <span>TC-04: Swap "From" and "To" currencies using swap button</span>
+        <span class="badge badge-solid">PASS &bull; 3.87 s</span>
+      </div>
+      <p><strong>Test Method:</strong> <code>test04_SwapFromAndToCurrenciesUsingSwapButton()</code><br/>
+      <strong>Page Objects Used:</strong> <code>CurrencyConverterPage</code><br/>
+      <strong>Implementation Steps:</strong> Set <code>USD</code> &rarr; <code>EUR</code> with amount <code>1000</code> &rarr; click the swap button (<code>//section[@id='converter']//button</code>).<br/>
+      <strong>Assertions:</strong> <code>From</code> dropdown updates to <code>EUR</code>, <code>To</code> dropdown updates to <code>USD</code>, inverse rate calculates <code>1 / 0.93 = 1.075269</code>, output displays <code>"1075.27 $"</code> and <code>"1 EUR = 1.075269 USD"</code>.</p>
+    </div>
+
+    <div class="tc-card">
+      <div class="tc-header">
+        <span>TC-05: View live exchange rates for major currency pairs</span>
+        <span class="badge badge-solid">PASS &bull; 3.01 s</span>
+      </div>
+      <p><strong>Test Method:</strong> <code>test05_ViewLiveExchangeRatesForMajorCurrencyPairs()</code><br/>
+      <strong>Page Objects Used:</strong> <code>LiveRatesPage</code> (<code>#rates</code>)<br/>
+      <strong>Implementation Steps:</strong> Scroll to <code>Live Exchange Rates</code> heading &rarr; verify live pulse badge &rarr; read all card headers and numeric rate values.<br/>
+      <strong>Assertions:</strong> Exactly 6 featured currency pair cards render (<code>USD/EUR</code>, <code>USD/GBP</code>, <code>USD/JPY</code>, <code>USD/AUD</code>, <code>USD/CAD</code>, <code>USD/CHF</code>) and all parsed exchange rates are strictly positive (<code>0.930000</code>, <code>0.800000</code>, <code>150.25</code>, <code>1.550000</code>, <code>1.360000</code>, <code>0.880000</code>).</p>
+    </div>
+
+    <div class="tc-card">
+      <div class="tc-header">
+        <span>TC-06: View AI rate predictions and confidence scores</span>
+        <span class="badge badge-solid">PASS &bull; 3.44 s</span>
+      </div>
+      <p><strong>Test Method:</strong> <code>test06_ViewAiRatePredictionsAndConfidenceScores()</code><br/>
+      <strong>Page Objects Used:</strong> <code>PredictionDashboardPage</code> (<code>#predictions</code>)<br/>
+      <strong>Implementation Steps:</strong> Scroll to <code>AI Prediction Analysis</code> &rarr; select <code>USD/EUR</code> &rarr; verify Current Rate, Predicted Rate (24h), Prediction Confidence, Volatility, Trend, and Algorithm Model &rarr; switch target to <code>USD/INR</code> and verify recalculation.<br/>
+      <strong>Observed Values:</strong> USD/EUR Current Rate = <code>0.965768</code>, Predicted 24h = <code>0.951430</code>, Confidence = <code>91.9%</code> (within bounded <code>50%–99%</code> range), Model = <code>"Hybrid (Linear Regression + SMA + EMA)"</code>; USD/INR Rate = <code>86.310734</code>.</p>
+    </div>
+
+    <!-- Chart: Selenium Execution Times -->
+    <div class="figure-box">
+      <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Helvetica, Arial, sans-serif;">
+        <line x1="65" y1="20" x2="65" y2="170" stroke="#000" stroke-width="1.5"/>
+        <line x1="65" y1="170" x2="735" y2="170" stroke="#000" stroke-width="1.5"/>
+        <!-- Y axis labels (max 30s) -->
+        <text x="58" y="173" font-size="9" text-anchor="end">0s</text>
+        <text x="58" y="123" font-size="9" text-anchor="end">10s</text>
+        <text x="58" y="73" font-size="9" text-anchor="end">20s</text>
+        <text x="58" y="23" font-size="9" text-anchor="end">30s</text>
+        <line x1="65" y1="120" x2="735" y2="120" stroke="#ccc" stroke-dasharray="3,3"/>
+        <line x1="65" y1="70" x2="735" y2="70" stroke="#ccc" stroke-dasharray="3,3"/>
+        <line x1="65" y1="20" x2="735" y2="20" stroke="#ccc" stroke-dasharray="3,3"/>
+
+        <!-- Bars: scale 1s = 5px -->
+        <!-- TC02 Reg: 27.3s -> 136.5px -->
+        <rect x="95" y="33.5" width="60" height="136.5" fill="#111"/>
+        <text x="125" y="27" font-size="9" font-weight="bold" text-anchor="middle">27.30s</text>
+        <text x="125" y="185" font-size="9" font-weight="bold" text-anchor="middle">TC-02 (Reg)</text>
+        <text x="125" y="197" font-size="8" text-anchor="middle">Firebase API</text>
+
+        <!-- TC01 Login: 15.69s -> 78.5px -->
+        <rect x="205" y="91.5" width="60" height="78.5" fill="#444"/>
+        <text x="235" y="85" font-size="9" font-weight="bold" text-anchor="middle">15.69s</text>
+        <text x="235" y="185" font-size="9" font-weight="bold" text-anchor="middle">TC-01 (Login)</text>
+        <text x="235" y="197" font-size="8" text-anchor="middle">Firebase API</text>
+
+        <!-- TC03 Convert: 3.15s -> 15.7px -->
+        <rect x="315" y="154.3" width="60" height="15.7" fill="#777" stroke="#000"/>
+        <text x="345" y="148" font-size="9" font-weight="bold" text-anchor="middle">3.15s</text>
+        <text x="345" y="185" font-size="9" font-weight="bold" text-anchor="middle">TC-03</text>
+        <text x="345" y="197" font-size="8" text-anchor="middle">USD &rarr; EUR</text>
+
+        <!-- TC04 Swap: 3.87s -> 19.3px -->
+        <rect x="425" y="150.7" width="60" height="19.3" fill="#777" stroke="#000"/>
+        <text x="455" y="144" font-size="9" font-weight="bold" text-anchor="middle">3.87s</text>
+        <text x="455" y="185" font-size="9" font-weight="bold" text-anchor="middle">TC-04</text>
+        <text x="455" y="197" font-size="8" text-anchor="middle">Swap Pair</text>
+
+        <!-- TC05 Live Rates: 3.01s -> 15.1px -->
+        <rect x="535" y="154.9" width="60" height="15.1" fill="#bbb" stroke="#000"/>
+        <text x="565" y="148" font-size="9" font-weight="bold" text-anchor="middle">3.01s</text>
+        <text x="565" y="185" font-size="9" font-weight="bold" text-anchor="middle">TC-05</text>
+        <text x="565" y="197" font-size="8" text-anchor="middle">Live Rates</text>
+
+        <!-- TC06 AI Predictions: 3.44s -> 17.2px -->
+        <rect x="645" y="152.8" width="60" height="17.2" fill="#bbb" stroke="#000"/>
+        <text x="675" y="146" font-size="9" font-weight="bold" text-anchor="middle">3.44s</text>
+        <text x="675" y="185" font-size="9" font-weight="bold" text-anchor="middle">TC-06</text>
+        <text x="675" y="197" font-size="8" text-anchor="middle">AI Predict</text>
+      </svg>
+      <div class="figure-caption">Figure 3.1 — Measured Execution Duration per Selenium Test Case (Surefire XML, Total Suite: 68.90s)</div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: SCREENSHOTS, EXTENT & LOGS ==================== -->
+  <section class="page-break">
+    <h1>4. ExtentReports, Screenshots &amp; Log4j2 Evidence</h1>
+    <p>
+      Every test run generates a rich HTML dashboard at <code>selenium-tests/target/extent-reports/ForexQuantum-ExtentReport.html</code>, structured Log4j2 logs at <code>selenium-tests/target/logs/selenium-execution.log</code>, and PNG evidence screenshots attached to every test entry via <code>ExtentTestNGListener</code>.
+    </p>
+
+    <div class="screenshot-grid">
+      <div class="screenshot-card">
+        <img src="../selenium-tests/target/extent-reports/screenshots/test01_UserRegistrationWithNameEmailAndPassword_20261209_182230_596.png" alt="TC02 Registration Screenshot" />
+        <div class="screenshot-caption">Evidence 4.1 — TC-02 Registration Complete (<code>Nupur Bhoir</code> Logged In)</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="../selenium-tests/target/extent-reports/screenshots/test02_UserLoginWithValidEmailAndPassword_20261209_182239_782.png" alt="TC01 Login Screenshot" />
+        <div class="screenshot-caption">Evidence 4.2 — TC-01 Valid Firebase Login Verified (<code>Nupur Bhoir</code>)</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="../selenium-tests/target/extent-reports/screenshots/test03_ConvertCurrencyAmountFromUsdToEur_20261209_182245_481.png" alt="TC03 Conversion Screenshot" />
+        <div class="screenshot-caption">Evidence 4.3 — TC-03 Currency Conversion (1000 USD = 930.00 €)</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="../selenium-tests/target/extent-reports/screenshots/test04_SwapFromAndToCurrenciesUsingSwapButton_20261209_182250_319.png" alt="TC04 Swap Screenshot" />
+        <div class="screenshot-caption">Evidence 4.4 — TC-04 Currency Swap (1000 EUR = 1075.27 $)</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="../selenium-tests/target/extent-reports/screenshots/test05_ViewLiveExchangeRatesForMajorCurrencyPairs_20261209_182252_365.png" alt="TC05 Live Rates Screenshot" />
+        <div class="screenshot-caption">Evidence 4.5 — TC-05 Live Exchange Rates (6 Major Pairs)</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="../selenium-tests/target/extent-reports/screenshots/test06_ViewAiRatePredictionsAndConfidenceScores_20261209_182256_526.png" alt="TC06 AI Predictions Screenshot" />
+        <div class="screenshot-caption">Evidence 4.6 — TC-06 AI Prediction &amp; Confidence Metrics</div>
+      </div>
+    </div>
+
+    <h3>4.1 Excerpt from <code>selenium-execution.log</code> (Log4j2)</h3>
+<pre>2026-12-08 23:28:32.926 [main] INFO  AuthModalPage - Submitting registration form for name=Nupur Bhoir, email=nupur.qa.1796752707290@forexquantum.test
+2026-12-08 23:28:42.785 [main] INFO  HeaderPage - Logged in user badge displays: Nupur Bhoir
+2026-12-08 23:28:51.940 [main] INFO  ExtentTestNGListener - === PASS TEST: test01_UserRegistrationWithNameEmailAndPassword ===
+2026-12-08 23:29:10.476 [main] INFO  HeaderPage - Logged in user badge displays: Nupur Bhoir
+2026-12-08 23:29:10.740 [main] INFO  ExtentTestNGListener - === PASS TEST: test02_UserLoginWithValidEmailAndPassword ===
+2026-12-08 23:29:14.322 [main] INFO  CurrencyConverterPage - Converted output displays: 930.00 €
+2026-12-08 23:29:14.506 [main] INFO  CurrencyConverterPage - Exchange rate line displays: 1 USD = 0.930000 EUR
+2026-12-08 23:29:19.239 [main] INFO  CurrencyConverterPage - Converted output displays: 1075.27 $
+2026-12-08 23:29:20.566 [main] INFO  LiveRatesPage - Displayed live currency pairs: [USD/EUR, USD/GBP, USD/JPY, USD/AUD, USD/CAD, USD/CHF]
+2026-12-08 23:29:25.486 [main] INFO  PredictionDashboardPage - Prediction confidence score: 91.9%
+2026-12-08 23:29:26.370 [main] INFO  PredictionDashboardPage - Prediction current rate: 86.310734
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS</pre>
+  </section>
+
+  <!-- ==================== SECTION 5: CYPRESS & JMETER ==================== -->
+  <section class="page-break">
+    <h1>5. Cypress E2E Automation (3 Marks) &amp; JMeter Load Testing (4 Marks)</h1>
+
+    <h2>5.1 Cypress Automation Testing</h2>
+    <p>
+      Cypress (v16.5.0) was configured in <code>cypress.config.js</code> with <code>baseUrl: 'http://localhost:4173'</code> and automated spec <code>cypress/e2e/forexquantum-converter.cy.js</code> (<code>TC-CY-01</code>). The spec visits the live React app, scrolls to <code>#converter</code>, selects <code>USD</code> &rarr; <code>EUR</code>, enters <code>1000</code>, asserts <code>930.00 €</code> and <code>1 USD = 0.930000 EUR</code>, captures a screenshot, clicks the swap button, and asserts <code>EUR</code> &rarr; <code>USD</code> with <code>1075.27 $</code> and <code>1 EUR = 1.075269 USD</code>.
+    </p>
+
+<pre>Running:  forexquantum-converter.cy.js (1 of 1)
+  ForexQuantum - Cypress E2E Currency Conversion &amp; Swap Scenario
+    ✓ TC-CY-01: Converts 1000 USD to EUR and swaps currencies using swap button (20154ms)
+  1 passing (20s) | Failing: 0 | Screenshots: 2 | All specs passed!</pre>
+
+    <div class="screenshot-grid">
+      <div class="screenshot-card">
+        <img src="../cypress/screenshots/forexquantum-converter.cy.js/cypress-usd-to-eur-conversion.png" alt="Cypress USD to EUR" />
+        <div class="screenshot-caption">Evidence 5.1 — Cypress Screenshot: USD &rarr; EUR Conversion</div>
+      </div>
+      <div class="screenshot-card">
+        <img src="../cypress/screenshots/forexquantum-converter.cy.js/cypress-after-currency-swap.png" alt="Cypress After Swap" />
+        <div class="screenshot-caption">Evidence 5.2 — Cypress Screenshot: After Swap (EUR &rarr; USD)</div>
+      </div>
+    </div>
+
+    <h2>5.2 Apache JMeter Performance Testing (3 Scenarios)</h2>
+    <p>
+      Three non-GUI JMeter 5.6.3 load test plans (<code>jmeter/scenario1..3_*.jmx</code>) were executed against the production Vite preview build (<code>http://127.0.0.1:4173</code>). Scenarios 1 and 2 dynamically extract hashed JS/CSS bundle paths from <code>index.html</code> using a <code>RegexExtractor</code> and validate every response with an HTTP 200 <code>ResponseAssertion</code>.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Threads &times; Loops</th>
+          <th>Total Samples</th>
+          <th>Error %</th>
+          <th>Mean (ms)</th>
+          <th>Median (ms)</th>
+          <th>p90 (ms)</th>
+          <th>p95 (ms)</th>
+          <th>Max (ms)</th>
+          <th>Throughput (req/s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Baseline Load</strong><br/>(<code>GET /</code> + JS Bundle)</td>
+          <td>10 &times; 5</td>
+          <td>100</td>
+          <td>0.00%</td>
+          <td>4.24</td>
+          <td>3.0</td>
+          <td>9.0</td>
+          <td>10.95</td>
+          <td>36.0</td>
+          <td>22.55</td>
+        </tr>
+        <tr>
+          <td><strong>2. Spike &amp; Stress</strong><br/>(<code>GET /</code> + CSS Bundle)</td>
+          <td>50 &times; 4</td>
+          <td>400</td>
+          <td>0.00%</td>
+          <td>25.22</td>
+          <td>7.0</td>
+          <td>64.0</td>
+          <td>108.0</td>
+          <td>365.0</td>
+          <td>80.86</td>
+        </tr>
+        <tr>
+          <td><strong>3. Endurance &amp; Soak</strong><br/>(Rates &amp; Predictions + 200ms timer)</td>
+          <td>20 &times; 10</td>
+          <td>400</td>
+          <td>0.00%</td>
+          <td>84.81</td>
+          <td>11.0</td>
+          <td>313.1</td>
+          <td>516.0</td>
+          <td>900.0</td>
+          <td>45.71</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 780 220" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Helvetica, Arial, sans-serif;">
+        <!-- Left Chart: Mean vs p95 Response Time -->
+        <text x="195" y="16" font-size="10.5" font-weight="bold" text-anchor="middle">Response Time Comparison (ms)</text>
+        <line x1="50" y1="30" x2="50" y2="175" stroke="#000" stroke-width="1.5"/>
+        <line x1="50" y1="175" x2="365" y2="175" stroke="#000" stroke-width="1.5"/>
+        <text x="44" y="178" font-size="8.5" text-anchor="end">0</text>
+        <text x="44" y="130" font-size="8.5" text-anchor="end">200</text>
+        <text x="44" y="82" font-size="8.5" text-anchor="end">400</text>
+        <text x="44" y="34" font-size="8.5" text-anchor="end">600</text>
+        <line x1="50" y1="127" x2="365" y2="127" stroke="#ddd" stroke-dasharray="3,2"/>
+        <line x1="50" y1="79" x2="365" y2="79" stroke="#ddd" stroke-dasharray="3,2"/>
+        <!-- Scale: 600ms = 145px -> 0.24px/ms -->
+        <!-- S1: Mean 4.24 (2px), p95 10.95 (3px) -->
+        <rect x="72" y="172" width="24" height="3" fill="#000"/>
+        <rect x="100" y="171" width="24" height="4" fill="#bbb" stroke="#000"/>
+        <text x="98" y="165" font-size="8" text-anchor="middle">4.2 / 11</text>
+        <text x="98" y="190" font-size="8.5" font-weight="bold" text-anchor="middle">Baseline</text>
+
+        <!-- S2: Mean 25.2 (6px), p95 108 (26px) -->
+        <rect x="172" y="169" width="24" height="6" fill="#000"/>
+        <rect x="200" y="149" width="24" height="26" fill="#bbb" stroke="#000"/>
+        <text x="198" y="143" font-size="8" text-anchor="middle">25.2 / 108</text>
+        <text x="198" y="190" font-size="8.5" font-weight="bold" text-anchor="middle">Spike</text>
+
+        <!-- S3: Mean 84.8 (20px), p95 516 (124px) -->
+        <rect x="272" y="155" width="24" height="20" fill="#000"/>
+        <rect x="300" y="51" width="24" height="124" fill="#bbb" stroke="#000"/>
+        <text x="298" y="45" font-size="8" text-anchor="middle">84.8 / 516</text>
+        <text x="298" y="190" font-size="8.5" font-weight="bold" text-anchor="middle">Endurance</text>
+
+        <!-- Legend left -->
+        <rect x="75" y="202" width="10" height="10" fill="#000"/>
+        <text x="90" y="211" font-size="8.5">Mean (ms)</text>
+        <rect x="160" y="202" width="10" height="10" fill="#bbb" stroke="#000"/>
+        <text x="175" y="211" font-size="8.5">95th Percentile (ms)</text>
+
+        <!-- Right Chart: Throughput -->
+        <text x="580" y="16" font-size="10.5" font-weight="bold" text-anchor="middle">Throughput (Requests / sec)</text>
+        <line x1="435" y1="30" x2="435" y2="175" stroke="#000" stroke-width="1.5"/>
+        <line x1="435" y1="175" x2="745" y2="175" stroke="#000" stroke-width="1.5"/>
+        <text x="429" y="178" font-size="8.5" text-anchor="end">0</text>
+        <text x="429" y="130" font-size="8.5" text-anchor="end">30</text>
+        <text x="429" y="82" font-size="8.5" text-anchor="end">60</text>
+        <text x="429" y="34" font-size="8.5" text-anchor="end">90</text>
+        <line x1="435" y1="127" x2="745" y2="127" stroke="#ddd" stroke-dasharray="3,2"/>
+        <line x1="435" y1="79" x2="745" y2="79" stroke="#ddd" stroke-dasharray="3,2"/>
+        <!-- Scale: 90 req/s = 145px -> 1.61px per req/s -->
+        <rect x="468" y="138.7" width="46" height="36.3" fill="#444" stroke="#000"/>
+        <text x="491" y="132" font-size="9" font-weight="bold" text-anchor="middle">22.55/s</text>
+        <text x="491" y="190" font-size="8.5" font-weight="bold" text-anchor="middle">Baseline</text>
+
+        <rect x="568" y="44.8" width="46" height="130.2" fill="#000"/>
+        <text x="591" y="38" font-size="9" font-weight="bold" text-anchor="middle">80.86/s</text>
+        <text x="591" y="190" font-size="8.5" font-weight="bold" text-anchor="middle">Spike</text>
+
+        <rect x="668" y="101.4" width="46" height="73.6" fill="#888" stroke="#000"/>
+        <text x="691" y="95" font-size="9" font-weight="bold" text-anchor="middle">45.71/s</text>
+        <text x="691" y="190" font-size="8.5" font-weight="bold" text-anchor="middle">Endurance</text>
+      </svg>
+      <div class="figure-caption">Figure 5.1 — JMeter Performance Metrics Across Baseline, Spike &amp; Endurance Scenarios (0.00% Error Rate)</div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: JENKINS, RTM & DEFECT REPORT ==================== -->
+  <section class="page-break">
+    <h1>6. Jenkins CI/CD Pipeline, Traceability Matrix &amp; Defect Report</h1>
+
+    <h2>6.1 Jenkins CI/CD Integration (3 Marks)</h2>
+    <p>
+      The root <code>Jenkinsfile</code> implements a 6-stage Declarative Pipeline: (1) <strong>Checkout</strong> via Git SCM; (2) <strong>Install &amp; Build React App</strong> (<code>npm ci</code>, <code>npm run typecheck</code>, <code>npm run build</code>); (3) <strong>Start ForexQuantum Preview Server</strong> on port 4173 with a <code>curl</code> readiness loop; (4) <strong>Selenium POM Test Suite</strong> (<code>mvn clean test</code>); (5) <strong>Cypress E2E Automation</strong>; and (6) <strong>JMeter Performance Testing</strong> across all 3 <code>.jmx</code> plans. The <code>post { always { ... } }</code> block terminates the preview server PID and archives ExtentReports, screenshots, Log4j2 logs, JMeter HTML dashboards, and JUnit XML results.
+    </p>
+
+    <h2>6.2 Requirements Traceability Matrix (RTM)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Req ID</th>
+          <th>Requirement Description</th>
+          <th>Test Case ID</th>
+          <th>Automation Tool</th>
+          <th>POM / Target</th>
+          <th>Verification Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>REQ-01</td><td>Valid email &amp; password user login</td><td>TC-01</td><td>Selenium 4 + TestNG</td><td><code>HeaderPage</code>, <code>AuthModalPage</code></td><td><span class="badge badge-solid">PASS</span></td></tr>
+        <tr><td>REQ-02</td><td>New user registration with name, email, password</td><td>TC-02</td><td>Selenium 4 + TestNG</td><td><code>HeaderPage</code>, <code>AuthModalPage</code></td><td><span class="badge badge-solid">PASS</span></td></tr>
+        <tr><td>REQ-03</td><td>Convert currency amount USD &rarr; EUR</td><td>TC-03 / TC-CY-01</td><td>Selenium + Cypress</td><td><code>CurrencyConverterPage</code> / <code>#converter</code></td><td><span class="badge badge-solid">PASS</span></td></tr>
+        <tr><td>REQ-04</td><td>Swap From &amp; To currencies via swap button</td><td>TC-04 / TC-CY-01</td><td>Selenium + Cypress</td><td><code>CurrencyConverterPage</code> / <code>#converter</code></td><td><span class="badge badge-solid">PASS</span></td></tr>
+        <tr><td>REQ-05</td><td>View live exchange rates for major pairs</td><td>TC-05</td><td>Selenium 4 + TestNG</td><td><code>LiveRatesPage</code> / <code>#rates</code></td><td><span class="badge badge-solid">PASS</span></td></tr>
+        <tr><td>REQ-06</td><td>View AI rate predictions &amp; confidence scores</td><td>TC-06</td><td>Selenium 4 + TestNG</td><td><code>PredictionDashboardPage</code></td><td><span class="badge badge-solid">PASS</span></td></tr>
+        <tr><td>REQ-07</td><td>Serve app under baseline, spike &amp; soak loads</td><td>PT-01..03</td><td>Apache JMeter 5.6.3</td><td><code>scenario1..3_*.jmx</code></td><td><span class="badge badge-solid">PASS (0% Err)</span></td></tr>
+        <tr><td>REQ-08</td><td>Automated CI/CD build, test &amp; artifact archival</td><td>CI-01</td><td>Jenkins Pipeline</td><td><code>Jenkinsfile</code></td><td><span class="badge badge-solid">CONFIGURED</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>6.3 Defect Report (Genuine Defects Identified in ForexQuantum)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Defect ID</th>
+          <th>Summary &amp; Affected File</th>
+          <th>Steps to Reproduce &rarr; Actual vs Expected</th>
+          <th>Severity / Priority</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>DEF-001</strong></td>
+          <td>Converter shows <code>NaN €</code> when Amount is cleared<br/>(<code>CurrencyConverter.tsx</code> L20, L120)</td>
+          <td>Clear Amount field (<code>""</code>). <strong>Expected:</strong> <code>0.00 €</code> or prompt. <strong>Actual:</strong> <code>parseFloat("") * rate</code> yields <code>NaN €</code>.</td>
+          <td>Medium / High</td>
+          <td>Open</td>
+        </tr>
+        <tr>
+          <td><strong>DEF-002</strong></td>
+          <td>Same From/To currency retains stale rate<br/>(<code>CurrencyConverter.tsx</code> L14–L31)</td>
+          <td>Select USD &rarr; EUR, then change To to USD. <strong>Expected:</strong> Rate updates to <code>1.000000</code>. <strong>Actual:</strong> Previous <code>0.93</code> remains displayed.</td>
+          <td>Medium / Medium</td>
+          <td>Open</td>
+        </tr>
+        <tr>
+          <td><strong>DEF-003</strong></td>
+          <td>Broken <code>#analysis</code> anchor in Header<br/>(<code>Header.tsx</code> L23 vs <code>App.tsx</code> L26)</td>
+          <td>Click <code>Analysis</code> nav link. <strong>Expected:</strong> Scroll to rates/analysis. <strong>Actual:</strong> Section uses <code>id="rates"</code>; no scroll occurs.</td>
+          <td>Low / Low</td>
+          <td>Open</td>
+        </tr>
+        <tr>
+          <td><strong>DEF-004</strong></td>
+          <td>AI Prediction fails for reverse pairs (e.g., EUR/USD)<br/>(<code>PredictionDashboard.tsx</code> L10–L33)</td>
+          <td>Select Base=<code>EUR</code>, Target=<code>USD</code>. <strong>Expected:</strong> Derive inverse series. <strong>Actual:</strong> Throws <code>Insufficient data for prediction</code>.</td>
+          <td>Medium / Medium</td>
+          <td>Open</td>
+        </tr>
+        <tr>
+          <td><strong>DEF-005</strong></td>
+          <td>Auth modal footer contradicts Firebase backend<br/>(<code>AuthModal.tsx</code> L147 vs <code>AuthContext.tsx</code>)</td>
+          <td>Open AuthModal. <strong>Expected:</strong> Note Firebase Auth. <strong>Actual:</strong> States <code>"Demo only. Credentials are stored locally..."</code>.</td>
+          <td>Low / Low</td>
+          <td>Open</td>
+        </tr>
+        <tr>
+          <td><strong>DEF-006</strong></td>
+          <td>Hero claims <code>150+ Currency Pairs</code> vs 10 configured<br/>(<code>Hero.tsx</code> L25 vs <code>mockData.ts</code>)</td>
+          <td>Inspect Hero stats vs converter dropdown. <strong>Expected:</strong> Consistent pair count. <strong>Actual:</strong> Only 10 currencies / 12 cached pairs exist.</td>
+          <td>Low / Low</td>
+          <td>Open</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 7: VIVA PREPARATION Q&A ==================== -->
+  <section class="page-break">
+    <h1>7. Viva Preparation — Basic &amp; Project-Specific Questions &amp; Answers</h1>
+    <p>Quick revision guide covering Selenium POM, Cypress, JMeter, Jenkins, SQA fundamentals, and ForexQuantum implementation details for oral examination.</p>
+
+    <div class="viva-item">
+      <div class="viva-q">Q1. What is the Page Object Model (POM) and why did you use it in Selenium?</div>
+      <div><strong>Answer:</strong> POM is a design pattern where each web page or major UI component is represented by a separate Java class containing its locators (<code>By</code>) and interaction methods. We created <code>HeaderPage</code>, <code>AuthModalPage</code>, <code>CurrencyConverterPage</code>, <code>LiveRatesPage</code>, and <code>PredictionDashboardPage</code> inheriting from <code>BasePage</code>. It eliminates code duplication, improves readability, and isolates UI locator maintenance from test assertions.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q2. What is the difference between Implicit Wait and Explicit Wait? Which did you use?</div>
+      <div><strong>Answer:</strong> Implicit wait applies globally to every <code>findElement</code> call, whereas Explicit wait (<code>WebDriverWait</code> + <code>ExpectedConditions</code>) waits dynamically for a specific condition like <code>visibilityOfElementLocated</code> or <code>invisibilityOfElementLocated</code>. In <code>BasePage</code>, we used a 15-second <code>WebDriverWait</code> so asynchronous Firebase Authentication calls and modal closures complete reliably without brittle <code>Thread.sleep()</code> calls.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q3. How did you handle Firebase Login and Registration repeatedly without failing on duplicate emails?</div>
+      <div><strong>Answer:</strong> Because ForexQuantum uses real Firebase Authentication, registering the same static email twice would fail with <code>auth/email-already-in-use</code>. Therefore, <code>test01</code> generates a unique email per run using <code>System.currentTimeMillis()</code>, registers and verifies the user name in the header, signs out, and then <code>test02</code> (using TestNG <code>dependsOnMethods</code>) logs in with those exact valid credentials.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q4. Why did your XPath for the exchange rate line fail initially, and how did you fix it?</div>
+      <div><strong>Answer:</strong> In React JSX, writing <code>1 {code} = {rate}</code> produces multiple child text nodes inside the <code>&lt;div&gt;</code>. XPath's <code>contains(text(), '=')</code> only inspects the first text node (<code>"1 "</code>), causing a timeout. Changing the predicate to <code>contains(., '=')</code> checks the element's concatenated string value and resolved the issue cleanly.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q5. How are ExtentReports, Screenshots, and Log4j2 integrated into your framework?</div>
+      <div><strong>Answer:</strong> We implemented a TestNG <code>ITestListener</code> (<code>ExtentTestNGListener</code>). On <code>onTestStart</code> it initializes an <code>ExtentTest</code> entry; on <code>onTestSuccess</code> and <code>onTestFailure</code> it invokes <code>ScreenshotUtil.capture()</code> using <code>TakesScreenshot</code> and embeds the PNG via <code>MediaEntityBuilder</code>; on <code>onFinish</code> it flushes the Spark HTML report. Every Page Object logs actions to console and <code>selenium-execution.log</code> via Log4j2.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q6. What is the difference between Selenium and Cypress?</div>
+      <div><strong>Answer:</strong> Selenium runs out-of-process over the W3C WebDriver protocol, supports multiple languages (Java, Python, C#) and cross-browser testing, and suits large POM enterprise suites. Cypress runs inside the browser event loop using JavaScript/Node.js with automatic command retrying and time-travel debugging, making E2E UI tests concise and fast (as shown in <code>forexquantum-converter.cy.js</code>).</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q7. Explain the 3 JMeter scenarios and the key components of a JMeter Test Plan.</div>
+      <div><strong>Answer:</strong> A JMeter plan consists of a <strong>Thread Group</strong> (virtual users, ramp-up, loop count), <strong>Samplers</strong> (HTTP Requests), <strong>Pre/Post-Processors</strong> (we used <code>RegexExtractor</code> to extract Vite's hashed JS/CSS asset URLs), <strong>Timers</strong> (<code>ConstantTimer</code> 200ms think time in Scenario 3), <strong>Assertions</strong> (HTTP 200 <code>ResponseAssertion</code>), and <strong>Listeners/Dashboard</strong> (<code>.jtl</code> CSV + HTML dashboard). Our 3 scenarios test Baseline (10 users), Spike (50 users), and Endurance (20 users) loads—all achieving 0.00% errors.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q8. What is Jenkins CI/CD and what does your <code>Jenkinsfile</code> do?</div>
+      <div><strong>Answer:</strong> Jenkins automates Continuous Integration and Continuous Delivery. Our declarative <code>Jenkinsfile</code> checks out the repo, builds the React bundle, launches the preview server, executes Selenium (Maven), Cypress, and JMeter stages sequentially, and in the <code>post { always }</code> block shuts down the server and archives ExtentReports, screenshots, logs, JMeter dashboards, and Surefire JUnit XML reports.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q9. What is the difference between Verification vs Validation, and Defect vs Error vs Failure?</div>
+      <div><strong>Answer:</strong> <strong>Verification</strong> checks if we are building the product right (static checks, code reviews, Traceability Matrix). <strong>Validation</strong> checks if we built the right product (dynamic execution of Selenium, Cypress, JMeter tests). An <strong>Error</strong> is a human mistake in code; a <strong>Defect/Bug</strong> is the flaw in the artifact (e.g., DEF-001 <code>NaN €</code> on empty input); a <strong>Failure</strong> is when the system deviates from expected behavior during execution.</div>
+    </div>
+
+    <div class="viva-item">
+      <div class="viva-q">Q10. What is a Requirements Traceability Matrix (RTM) and what real bugs did you find in ForexQuantum?</div>
+      <div><strong>Answer:</strong> An RTM maps every requirement (REQ-01 to REQ-08) to its test case IDs, automation scripts, and verification status to guarantee 100% coverage with no missed requirements. During testing we identified 6 real defects, including <code>NaN €</code> displayed on cleared amount input (DEF-001), stale rate when From and To currencies match (DEF-002), broken <code>#analysis</code> nav link (DEF-003), and missing reverse-pair support in AI predictions (DEF-004).</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

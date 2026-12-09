@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ForexQuantum SQA Automation Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.forexquantum.qa.listeners.ExtentTestNGListener"/>
+    </listeners>
+
+    <test name="ForexQuantum 6 Critical End-to-End Scenarios">
+        <classes>
+            <class name="com.forexquantum.qa.tests.ForexQuantumTests"/>
+        </classes>
+    </test>
+</suite>
